@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кухня-128 · превью UI</title>
+<style>
+  :root{--bg:#0E1012;--card:#171A1D;--row:#121417;--ink:#EAECEE;--muted:#8A8F98;
+        --faint:#6E747C;--lime:#C8FF00;--ok:#2BD46A;--bad:#FF4D4D;--amber:#FFB020;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#050607;color:var(--ink);font-family:Roboto,-apple-system,'Segoe UI',sans-serif;padding:28px 16px 60px}
+  h1{font-size:19px;font-weight:500;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:26px}
+  .grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+  .col{width:302px}
+  .cap{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px 4px}
+  .phone{background:var(--bg);border:1px solid #23272C;border-radius:28px;padding:16px 16px 10px;
+         height:670px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .top{display:flex;align-items:center;font-size:19px;margin-bottom:16px}
+  .top .dim{color:var(--muted);margin-left:4px}
+  .top .gear{margin-left:auto;color:var(--faint);font-size:17px}
+  .ring{width:188px;height:188px;border-radius:50%;margin:2px auto 14px;display:flex;
+        align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;
+        line-height:1.25;letter-spacing:.03em;cursor:pointer;padding:0 20px;
+        border:3px solid var(--lime);color:var(--lime);box-shadow:0 0 40px rgba(200,255,0,.13) inset}
+  .ring.on{border-color:var(--ok);color:var(--ok);box-shadow:0 0 46px rgba(43,212,106,.22) inset}
+  .ring.dead{border-color:var(--bad);color:var(--bad);box-shadow:0 0 40px rgba(255,77,77,.15) inset;font-size:12.5px}
+  .card{background:var(--card);border-radius:20px;padding:13px 14px}
+  .card + .card{margin-top:8px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:3px 7px;
+         background:var(--lime);color:#0E1012;margin-right:9px;vertical-align:middle}
+  .badge.off{background:#22262B;color:var(--muted)}
+  .country{font-size:16px;font-weight:500;vertical-align:middle}
+  .valid{margin-top:6px;font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted)}
+  .valid.dead{color:var(--bad)}
+  .speed{margin-top:9px;display:flex;gap:16px;font-family:ui-monospace,monospace;font-size:13px;color:var(--ok)}
+  .list{margin-top:14px}
+  .list h4{font-size:11px;color:var(--muted);font-weight:400;margin:0 0 7px}
+  .item{display:flex;align-items:center;background:var(--row);border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+  .item.act{background:var(--card)}
+  .item .nm{font-size:14px}
+  .item .dots{margin-left:auto;font-size:13px;color:var(--muted)}
+  .item.act .dots{color:var(--lime)}
+  .empty{text-align:center;margin:2px 0 12px}
+  .empty b{display:block;font-size:15px;font-weight:400;margin-bottom:5px}
+  .empty span{font-size:12.5px;color:var(--muted)}
+  .cta{display:block;width:100%;border:0;border-radius:16px;background:var(--lime);color:#0E1012;
+       font-size:13.5px;font-weight:700;padding:14px;cursor:pointer;letter-spacing:.03em}
+  .ghost{display:block;width:100%;border:0;background:transparent;color:var(--muted);
+       font-size:12px;padding:12px;cursor:pointer}
+  .mini{display:block;width:100%;border:0;border-radius:14px;background:var(--amber);color:#0E1012;
+       font-size:12.5px;font-weight:700;padding:12px;cursor:pointer;margin-top:10px}
+  .about{margin-top:auto}
+  .card h5{margin:0 0 5px;font-size:11px;font-weight:500;color:var(--muted)}
+  .card p{margin:0;font-size:10.5px;line-height:1.45;color:var(--faint)}
+  .pay{display:flex;align-items:center;margin-top:6px}
+  .pay .num{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);letter-spacing:.04em;cursor:pointer}
+  .pay .copy{margin-left:auto;font-size:9.5px;color:var(--faint);border:1px solid #262B31;border-radius:8px;padding:3px 7px}
+  .bar{display:flex;justify-content:space-around;font-size:19px;padding:8px 0 6px}
+  .bar i{font-style:normal;cursor:pointer;color:var(--ink)}
+  .bar i.home{color:var(--lime)} .bar i.gear{color:var(--faint)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);
+         border-radius:24px 24px 28px 28px;padding:12px 16px 16px;box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+  .grab{width:36px;height:4px;border-radius:4px;background:#3A4047;margin:0 auto 14px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{flex:1;text-align:center;font-size:11px;padding:9px 0;border-radius:10px;background:#101316;color:var(--muted);cursor:pointer}
+  .tab.on{background:#22262B;color:var(--ink)}
+  .view{height:126px;border-radius:14px;border:1px dashed #333A41;display:flex;align-items:center;
+        justify-content:center;color:var(--muted);font-size:12px;margin-bottom:12px;text-align:center;padding:0 20px}
+  .parsed{font-size:11.5px;font-family:ui-monospace,monospace;color:var(--ok)}
+  .note{max-width:700px;margin:34px auto 0;color:var(--muted);font-size:12.5px;line-height:1.65}
+  .note b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<h1>Кухня-128 · превью интерфейса</h1>
+<div class="sub">Один экран · сервер под номером · страна вместо адреса · срок доступа · 2026</div>
+
+<div class="grid">
+
+  <div class="col">
+    <p class="cap">1 · первый запуск</p>
+    <div class="phone">
+      <div class="top">Кухня<span class="dim">128</span><span class="gear">⚙</span></div>
+      <div class="ring">ПОДКЛЮЧИТЬ</div>
+      <div class="empty"><b>Ни одного сервера</b><span>Отсканируй QR, который прислал бот</span></div>
+      <button class="cta">+ ДОБАВИТЬ СЕРВЕР</button>
+      <button class="ghost">запросить ключ у бота</button>
+      <div class="about">
+        <div class="card"><h5>О проекте</h5>
+          <p>Кухня 128 · v1.0 · 2026. Сделали для своих: один экран, одна кнопка, без телеметрии.</p></div>
+        <div class="card"><h5>Помочь частному проекту</h5>
+          <p>Живёт на свои, ничего не просит. Если захочется — номер ниже, тап копирует.</p>
+          <div class="pay"><span class="num">2202 2039 8590 8427</span><span class="copy">копировать</span></div></div>
+      </div>
+      <div class="bar"><i class="home">⌂</i><i class="gear">⚙</i><i>＋</i></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">2 · есть сервер</p>
+    <div class="phone">
+      <div class="top">Кухня<span class="dim">128</span><span class="gear">⚙</span></div>
+      <div class="ring">ПОДКЛЮЧИТЬ</div>
+      <div class="card">
+        <div><span class="badge">№2</span><span class="country">Венгрия</span></div>
+        <div class="valid">доступ до 24.03.2026 · осталось 42 дн.</div>
+      </div>
+      <div class="list">
+        <h4>Серверы</h4>
+        <div class="item"><span class="badge off">№1</span><span class="nm">Венгрия</span><span class="dots">○</span></div>
+        <div class="item act"><span class="badge">№2</span><span class="nm">Венгрия</span><span class="dots">●</span></div>
+      </div>
+      <div class="about">
+        <div class="card"><h5>Помочь частному проекту</h5>
+          <p>Живёт на свои, ничего не просит. Если захочется — номер ниже, тап копирует.</p>
+          <div class="pay"><span class="num">2202 2039 8590 8427</span><span class="copy">копировать</span></div></div>
+      </div>
+      <div class="bar"><i class="home">⌂</i><i class="gear">⚙</i><i>＋</i></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">3 · в сети (только скорости)</p>
+    <div class="phone">
+      <div class="top">Кухня<span class="dim">128</span><span class="gear">⚙</span></div>
+      <div class="ring on">ОТКЛЮЧИТЬ</div>
+      <div class="card">
+        <div><span class="badge">№2</span><span class="country">Венгрия</span></div>
+        <div class="valid">доступ до 24.03.2026 · осталось 42 дн.</div>
+        <div class="speed"><span>↓ 310 МБ</span><span>↑ 24 МБ</span></div>
+      </div>
+      <div class="about">
+        <div class="card"><h5>О проекте</h5>
+          <p>Кухня 128 · v1.0 · 2026. Сделали для своих: один экран, одна кнопка, без телеметрии.</p></div>
+        <div class="card"><h5>Помочь частному проекту</h5>
+          <p>Живёт на свои, ничего не просит. Если захочется — номер ниже, тап копирует.</p>
+          <div class="pay"><span class="num">2202 2039 8590 8427</span><span class="copy">копировать</span></div></div>
+      </div>
+      <div class="bar"><i class="home">⌂</i><i class="gear">⚙</i><i>＋</i></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">4 · срок истёк</p>
+    <div class="phone">
+      <div class="top">Кухня<span class="dim">128</span><span class="gear">⚙</span></div>
+      <div class="ring dead">КЛЮЧ ИСТЁК<br>НАПИШИ БОТУ</div>
+      <div class="card">
+        <div><span class="badge">№2</span><span class="country">Венгрия</span></div>
+        <div class="valid dead">доступ закончился · запроси новый ключ</div>
+        <button class="mini">ЗАПРОСИТЬ НОВЫЙ КЛЮЧ</button>
+      </div>
+      <div class="about">
+        <div class="card"><h5>Помочь частному проекту</h5>
+          <p>Живёт на свои, ничего не просит. Если захочется — номер ниже, тап копирует.</p>
+          <div class="pay"><span class="num">2202 2039 8590 8427</span><span class="copy">копировать</span></div></div>
+      </div>
+      <div class="bar"><i class="home">⌂</i><i class="gear">⚙</i><i>＋</i></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">5 · импорт ключа (＋)</p>
+    <div class="phone" style="justify-content:flex-end">
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="tabs"><div class="tab on">КАМЕРА</div><div class="tab">ИЗ КАРТИНКИ</div><div class="tab">ВСТАВИТЬ</div></div>
+        <div class="view">видоискатель · прицел 240dp · фонарик<br><span style="font-size:11px">zxing-android-embedded</span></div>
+        <div class="parsed">✓ №2 · Венгрия · до 24.03.2026</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="note">
+  <b>Адреса и протокола на экране нет.</b> Вместо IP:порт — страна: <b>Венгрия</b>.
+  Если бот ещё не пишет <code>&amp;country=</code>, будет «Сервер №N».<br>
+  <b>«Запросить ключ»</b> — тихая ссылка на пустом экране, янтарная кнопка при истёкшем сроке.<br>
+  <b>Помощь ненавязчивая:</b> «Помочь частному проекту», мелкий серый текст, номер не выделен.
+</div>
+</body>
+</html>
