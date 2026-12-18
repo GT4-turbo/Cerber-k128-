@@ -3,7 +3,7 @@
 Лёгкий Android-клиент для **XRay (VLESS + Reality + TCP)**. Один экран, одна кнопка:
 отсканировал QR от бота — в сети.
 
-![превью](https://raw.githubusercontent.com/GT4-turbo/Cerber-k128-/main/ui-preview.html)
+[Открыть превью интерфейса](https://gt4-turbo.github.io/Cerber-k128-/)
 
 ## Что это
 
